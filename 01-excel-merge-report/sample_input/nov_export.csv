@@ -1,0 +1,27 @@
+order_date,rep,item,quantity,price
+2026-11-16,Lee,Sensor X,7,180000
+2026-11-20,Choi,Pump S,20,12000
+2026-11-26,Choi,Filter B,3,12000
+2026-11-16,Park,Filter A,6,54000
+2026-11-26,Choi,Filter A,13,54000
+2026-11-24,Lee,Filter A,n/a,35000
+2026-11-05,Lee,Sensor X,19,54000
+2026-11-22,Lee,Filter A,12,35000
+2026-11-01,Choi,Filter B,4,35000
+2026-11-27,Park,Filter B,7,12000
+,,,,
+2026-11-10,Park,Pump S,17,35000
+2026-11-18,Kim,Pump S,14,35000
+2026-11-15,Lee,Filter B,19,54000
+2026-11-17,Choi,Filter B,17,12000
+2026-11-20,Lee,Filter B,1,35000
+2026-11-16,Kim,Pump S,20,12000
+2026-11-22,Kim,Filter A,17,54000
+2026-11-08,Kim,Filter A,7,180000
+2026-11-17,Kim,Sensor X,15,12000
+2026-11-11,Park,Sensor X,20,35000
+2026-11-17,Lee,Pump S,18,54000
+2026-11-18,Lee,Sensor X,7,54000
+2026-11-04,Park,Filter A,13,54000
+2026-11-22,Kim,Filter B,8,54000
+2026-11-22,Lee,Pump S,10,12000
