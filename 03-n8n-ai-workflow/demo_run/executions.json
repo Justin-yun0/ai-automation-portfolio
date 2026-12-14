@@ -1,0 +1,582 @@
+{
+ "n8n_version": "2.49.9",
+ "run_at": "2026-12-14T06:40Z",
+ "executions": [
+  {
+   "email_id": "E-1001",
+   "n8n_execution": 9,
+   "status": "success",
+   "nodes": {
+    "New email (webhook)": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    },
+    "Config": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Clean email": {
+     "ms": 9,
+     "items_out": [
+      1
+     ]
+    },
+    "Build AI request": {
+     "ms": 7,
+     "items_out": [
+      1
+     ]
+    },
+    "Claude: classify & extract": {
+     "ms": 9,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Check AI answer": {
+     "ms": 7,
+     "items_out": [
+      1
+     ]
+    },
+    "Sheet row": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Append to Google Sheet": {
+     "ms": 5,
+     "items_out": [
+      1
+     ]
+    },
+    "Needs an alert?": {
+     "ms": 1,
+     "items_out": [
+      0,
+      1
+     ]
+    },
+    "No alert needed": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "email_id": "E-1002",
+   "n8n_execution": 10,
+   "status": "success",
+   "nodes": {
+    "New email (webhook)": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Config": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    },
+    "Clean email": {
+     "ms": 9,
+     "items_out": [
+      1
+     ]
+    },
+    "Build AI request": {
+     "ms": 5,
+     "items_out": [
+      1
+     ]
+    },
+    "Claude: classify & extract": {
+     "ms": 10,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Check AI answer": {
+     "ms": 8,
+     "items_out": [
+      1
+     ]
+    },
+    "Sheet row": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Append to Google Sheet": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    },
+    "Needs an alert?": {
+     "ms": 1,
+     "items_out": [
+      0,
+      1
+     ]
+    },
+    "No alert needed": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "email_id": "E-1003",
+   "n8n_execution": 11,
+   "status": "success",
+   "nodes": {
+    "New email (webhook)": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Config": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    },
+    "Clean email": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    },
+    "Build AI request": {
+     "ms": 5,
+     "items_out": [
+      1
+     ]
+    },
+    "Claude: classify & extract": {
+     "ms": 11,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Check AI answer": {
+     "ms": 12,
+     "items_out": [
+      1
+     ]
+    },
+    "Sheet row": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Append to Google Sheet": {
+     "ms": 8,
+     "items_out": [
+      1
+     ]
+    },
+    "Needs an alert?": {
+     "ms": 1,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Write alert": {
+     "ms": 9,
+     "items_out": [
+      1
+     ]
+    },
+    "Post to Slack": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "email_id": "E-1004",
+   "n8n_execution": 12,
+   "status": "success",
+   "nodes": {
+    "New email (webhook)": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    },
+    "Config": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Clean email": {
+     "ms": 7,
+     "items_out": [
+      1
+     ]
+    },
+    "Build AI request": {
+     "ms": 9,
+     "items_out": [
+      1
+     ]
+    },
+    "Claude: classify & extract": {
+     "ms": 11,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Check AI answer": {
+     "ms": 9,
+     "items_out": [
+      1
+     ]
+    },
+    "Sheet row": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    },
+    "Append to Google Sheet": {
+     "ms": 8,
+     "items_out": [
+      1
+     ]
+    },
+    "Needs an alert?": {
+     "ms": 1,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Write alert": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    },
+    "Post to Slack": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "email_id": "E-1005",
+   "n8n_execution": 13,
+   "status": "success",
+   "nodes": {
+    "New email (webhook)": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Config": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    },
+    "Clean email": {
+     "ms": 8,
+     "items_out": [
+      1
+     ]
+    },
+    "Build AI request": {
+     "ms": 5,
+     "items_out": [
+      1
+     ]
+    },
+    "Claude: classify & extract": {
+     "ms": 9,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Check AI answer": {
+     "ms": 10,
+     "items_out": [
+      1
+     ]
+    },
+    "Sheet row": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Append to Google Sheet": {
+     "ms": 7,
+     "items_out": [
+      1
+     ]
+    },
+    "Needs an alert?": {
+     "ms": 1,
+     "items_out": [
+      0,
+      1
+     ]
+    },
+    "No alert needed": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "email_id": "E-1006",
+   "n8n_execution": 14,
+   "status": "success",
+   "nodes": {
+    "New email (webhook)": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Config": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    },
+    "Clean email": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    },
+    "Build AI request": {
+     "ms": 8,
+     "items_out": [
+      1
+     ]
+    },
+    "Claude: classify & extract": {
+     "ms": 11,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Check AI answer": {
+     "ms": 14,
+     "items_out": [
+      1
+     ]
+    },
+    "Sheet row": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Append to Google Sheet": {
+     "ms": 8,
+     "items_out": [
+      1
+     ]
+    },
+    "Needs an alert?": {
+     "ms": 2,
+     "items_out": [
+      0,
+      1
+     ]
+    },
+    "No alert needed": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "email_id": "E-1007",
+   "n8n_execution": 15,
+   "status": "success",
+   "nodes": {
+    "New email (webhook)": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Config": {
+     "ms": 1,
+     "items_out": [
+      1
+     ]
+    },
+    "Clean email": {
+     "ms": 8,
+     "items_out": [
+      1
+     ]
+    },
+    "Build AI request": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    },
+    "Claude: classify & extract": {
+     "ms": 10,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Check AI answer": {
+     "ms": 10,
+     "items_out": [
+      1
+     ]
+    },
+    "Sheet row": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Append to Google Sheet": {
+     "ms": 8,
+     "items_out": [
+      1
+     ]
+    },
+    "Needs an alert?": {
+     "ms": 2,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Write alert": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    },
+    "Post to Slack": {
+     "ms": 7,
+     "items_out": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "email_id": "E-1008",
+   "n8n_execution": 16,
+   "status": "success",
+   "nodes": {
+    "New email (webhook)": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Config": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Clean email": {
+     "ms": 5,
+     "items_out": [
+      1
+     ]
+    },
+    "Build AI request": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    },
+    "Claude: classify & extract": {
+     "ms": 4027,
+     "items_out": [
+      0,
+      1
+     ]
+    },
+    "Log failed AI call": {
+     "ms": 10,
+     "items_out": [
+      1
+     ]
+    },
+    "Sheet row": {
+     "ms": 0,
+     "items_out": [
+      1
+     ]
+    },
+    "Append to Google Sheet": {
+     "ms": 7,
+     "items_out": [
+      1
+     ]
+    },
+    "Needs an alert?": {
+     "ms": 1,
+     "items_out": [
+      1,
+      0
+     ]
+    },
+    "Write alert": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    },
+    "Post to Slack": {
+     "ms": 6,
+     "items_out": [
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

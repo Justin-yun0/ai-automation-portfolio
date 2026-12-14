@@ -1,0 +1,58 @@
+[
+  {
+    "id": "E-1001",
+    "from": "accounts@brightline-print.example",
+    "subject": "Invoice INV-8841 for November print run",
+    "received_at": "2026-12-14T08:02:00Z",
+    "body": "Hello,\n\nPlease find invoice INV-8841 attached for the November catalogue print run (2,000 copies).\nAmount due: USD 1,240.00\nPayment terms: net 14, due 28 December 2026.\n\nThank you,\nMara Ellis\nBrightline Print Co."
+  },
+  {
+    "id": "E-1002",
+    "from": "purchasing@coastal-interiors.example",
+    "subject": "PO 10492 - shelf brackets",
+    "received_at": "2026-12-14T08:15:00Z",
+    "body": "Hi team,\n\nWe'd like to order 40 units of the oak shelf bracket (SKU OB-220) at the price on your November list. PO number 10492.\nCould you ship by Friday 18 December? Delivery to our Riverside warehouse as usual.\n\nBest,\nTom Reyes"
+  },
+  {
+    "id": "E-1003",
+    "from": "jenna@lakeside-events.example",
+    "subject": "URGENT: 12 chairs arrived broken, event is tomorrow",
+    "received_at": "2026-12-14T08:31:00Z",
+    "body": "Hi,\n\nOur delivery from order 10377 arrived this morning and 12 of the 60 folding chairs have cracked legs. Our client's event is tomorrow at 10 AM.\nWe need replacements delivered today or we will have to rent elsewhere and ask for a refund.\nPhotos attached. Please call me as soon as you can.\n\nJenna Park\nLakeside Events"
+  },
+  {
+    "id": "E-1004",
+    "from": "d.osei@harborview-hotels.example",
+    "subject": "Quote request: furniture for 120 guest rooms",
+    "received_at": "2026-12-14T09:05:00Z",
+    "body": "Good morning,\n\nWe are refurbishing 120 guest rooms across two properties in Q2 2027 and are collecting quotes for desks, chairs and luggage racks.\nCould you send pricing and lead times by 8 January? Happy to set up a call.\n\nKind regards,\nDaniel Osei\nProcurement, Harborview Hotels"
+  },
+  {
+    "id": "E-1005",
+    "from": "sam.k@mailbox.example",
+    "subject": "Can't log in to the order portal",
+    "received_at": "2026-12-14T09:40:00Z",
+    "body": "Hi, I tried to reset my password for the order portal but the reset email never arrives. Is there another way? No rush, I can order by email this week.\nThanks, Sam"
+  },
+  {
+    "id": "E-1006",
+    "from": "promo@lucky-deals.example",
+    "subject": "Congratulations! You have won a FREE cruise",
+    "received_at": "2026-12-14T10:02:00Z",
+    "body": "You have been selected to receive a FREE 7-day cruise! Click here within 24 hours to claim your prize. Only a small handling fee required."
+  },
+  {
+    "id": "E-1007",
+    "from": "chris@northgate.example",
+    "subject": "Re: that thing",
+    "received_at": "2026-12-14T10:20:00Z",
+    "body": "Hey, can you send that again? The one from last week. Thanks"
+  },
+  {
+    "id": "E-1008",
+    "from": "billing@cloudsuite.example",
+    "subject": "Your December subscription receipt",
+    "received_at": "2026-12-14T10:45:00Z",
+    "body": "Receipt R-55120. Plan: Team, 12 seats. Amount charged: USD 228.00 on 14 December 2026. No action needed."
+  }
+]

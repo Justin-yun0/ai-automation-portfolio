@@ -1,0 +1,429 @@
+{
+  "name": "AI inbox triage: Claude → Google Sheets → Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inbox-triage",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "311fe674-4c97-55ef-9cf2-160c3fa7a318",
+      "name": "New email (webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "8868a313-ead4-58ad-afc2-61e0dd858784"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "591a7ce3-b44e-5eb4-9957-0a3d645f8ff3",
+              "name": "ai_base_url",
+              "value": "https://api.anthropic.com",
+              "type": "string"
+            },
+            {
+              "id": "0184bc75-94ef-5e52-81f9-d3b54e26dc47",
+              "name": "model",
+              "value": "claude-haiku-5-5",
+              "type": "string"
+            },
+            {
+              "id": "a4c4e2ed-c553-5b10-bb0a-16c5f2e7667d",
+              "name": "min_confidence",
+              "value": 0.7,
+              "type": "number"
+            },
+            {
+              "id": "73c83d24-2319-5858-bfb6-94eb3beffa99",
+              "name": "sheets_base_url",
+              "value": "https://sheets.googleapis.com",
+              "type": "string"
+            },
+            {
+              "id": "f7db3d8a-cbf1-5d48-a866-7634d6a92e86",
+              "name": "sheet_id",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "88939284-67f8-51b2-b809-33ac8a3a61cc",
+              "name": "sheet_range",
+              "value": "Inbox!A1",
+              "type": "string"
+            },
+            {
+              "id": "c4a72aa2-04ed-5b30-acff-d29ac5226ce9",
+              "name": "slack_webhook_url",
+              "value": "https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6b525b94-1114-55c5-9968-966472439438",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalises whatever the email source sends (forwarding service, form, Gmail trigger).\n// Bodies are trimmed and capped so one huge email can't blow up the AI cost.\nreturn $('New email (webhook)').all().map((item, i) => {\n  const b = item.json.body ?? item.json;\n  const body = String(b.body ?? b.text ?? '').replace(/\\r/g, '').trim().slice(0, 4000);\n  return {\n    json: {\n      id: String(b.id ?? `email-${Date.now()}-${i}`),\n      from: String(b.from ?? '').trim(),\n      subject: String(b.subject ?? '(no subject)').trim(),\n      received_at: b.received_at ?? new Date().toISOString(),\n      body,\n    },\n  };\n});"
+      },
+      "id": "240588d4-841c-5600-8c9c-8332f31339f8",
+      "name": "Clean email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds the Claude Messages API request for each email.\n// The prompt lives here so it is versioned with the workflow.\nconst cfg = $('Config').first().json;\nconst SYSTEM_PROMPT = \"You triage incoming business email for a small company.\\nRead one email and reply with ONE JSON object and nothing else, using exactly these keys:\\n{\\n  \\\"category\\\": \\\"invoice\\\" | \\\"order\\\" | \\\"complaint\\\" | \\\"sales_lead\\\" | \\\"support\\\" | \\\"spam\\\" | \\\"other\\\",\\n  \\\"priority\\\": \\\"high\\\" | \\\"normal\\\" | \\\"low\\\",\\n  \\\"confidence\\\": number from 0 to 1 (how sure you are of the category),\\n  \\\"summary\\\": one plain sentence a busy manager can act on,\\n  \\\"company\\\": sender's company or null,\\n  \\\"contact_name\\\": sender's name or null,\\n  \\\"reference\\\": invoice, PO or order number exactly as written, or null,\\n  \\\"amount\\\": number without currency symbols, or null,\\n  \\\"currency\\\": ISO code such as \\\"USD\\\", or null,\\n  \\\"due_date\\\": \\\"YYYY-MM-DD\\\" for a payment, delivery or reply deadline, or null,\\n  \\\"next_action\\\": a short instruction starting with a verb\\n}\\nRules:\\n- priority \\\"high\\\" only when money, a customer relationship or a deadline within 48 hours is at risk, or a sales lead is large.\\n- Never invent numbers, names or dates. Use null when the email does not say.\\n- If you cannot tell what the sender wants, use category \\\"other\\\" and a confidence below 0.5.\\n- Scams, prize offers and mass marketing are \\\"spam\\\" with priority \\\"low\\\".\";\n\nreturn $input.all().map(item => {\n  const e = item.json;\n  const userText = [\n    `Email-ID: ${e.id}`,\n    `From: ${e.from}`,\n    `Subject: ${e.subject}`,\n    `Received: ${e.received_at}`,\n    '',\n    e.body,\n  ].join('\\n');\n  return {\n    json: {\n      ...e,\n      request: {\n        model: cfg.model,\n        max_tokens: 600,\n        temperature: 0,\n        system: SYSTEM_PROMPT,\n        messages: [{ role: 'user', content: userText }],\n      },\n    },\n  };\n});"
+      },
+      "id": "661dd239-e9e4-5d5a-9915-9724c23dcde1",
+      "name": "Build AI request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.ai_base_url }}/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.ANTHROPIC_API_KEY }}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "c5faab11-5ad9-56b0-8489-0d08e6b25135",
+      "name": "Claude: classify & extract",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Never trust the AI blindly: parse, validate and decide whether a person must look.\nconst email = $('Clean email').item.json;\nconst CATEGORIES = ['invoice', 'order', 'complaint', 'sales_lead', 'support', 'spam', 'other'];\nconst PRIORITIES = ['high', 'normal', 'low'];\nconst MIN_CONFIDENCE = $('Config').first().json.min_confidence;\n\nconst problems = [];\nlet ai = {};\ntry {\n  const text = ($json.content || [])\n    .filter(c => c.type === 'text')\n    .map(c => c.text)\n    .join('')\n    .trim()\n    .replace(/^```(?:json)?\\s*/i, '')\n    .replace(/```$/, '')\n    .trim();\n  ai = JSON.parse(text);\n} catch (err) {\n  problems.push('AI reply was not valid JSON');\n}\n\nif (!CATEGORIES.includes(ai.category)) problems.push(`unknown category \"${ai.category}\"`);\nif (!PRIORITIES.includes(ai.priority)) problems.push(`unknown priority \"${ai.priority}\"`);\nconst confidence = Number(ai.confidence);\nif (!(confidence >= MIN_CONFIDENCE)) problems.push(`low confidence (${Number.isFinite(confidence) ? confidence : 'none'})`);\nif (ai.category === 'invoice' && (ai.amount === null || ai.amount === undefined)) problems.push('invoice without an amount');\nif (!ai.summary) problems.push('no summary');\n\nconst status = problems.length ? 'REVIEW' : 'OK';\nreturn {\n  json: {\n    status,\n    email_id: email.id,\n    received_at: email.received_at,\n    from: email.from,\n    subject: email.subject,\n    category: ai.category ?? '',\n    priority: ai.priority ?? '',\n    confidence: Number.isFinite(confidence) ? confidence : '',\n    company: ai.company ?? '',\n    contact_name: ai.contact_name ?? '',\n    reference: ai.reference ?? '',\n    amount: ai.amount ?? '',\n    currency: ai.currency ?? '',\n    due_date: ai.due_date ?? '',\n    summary: ai.summary ?? '',\n    next_action: ai.next_action ?? 'Read the email and classify it by hand',\n    note: problems.join('; '),\n    alert: status !== 'OK' || ai.priority === 'high',\n  },\n};"
+      },
+      "id": "29ab00bd-1599-5b3f-ac8d-50521a7e75ce",
+      "name": "Check AI answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// The AI call failed even after retries. Log the email anyway so nothing is lost.\nconst email = $('Clean email').item.json;\nconst err = $json.error ?? {};\nlet reason = String(err.message ?? err.description ?? $json.message ?? 'unknown error');\nconst httpCode = (reason.match(/^(\\d{3})\\b/) || [])[1];\nconst apiType = (reason.match(/(\\w+_error)/) || [])[1];\nif (httpCode) reason = `HTTP ${httpCode}${apiType ? ' ' + apiType : ''}`;\nreason = reason.slice(0, 180);\nreturn {\n  json: {\n    status: 'ERROR',\n    email_id: email.id,\n    received_at: email.received_at,\n    from: email.from,\n    subject: email.subject,\n    category: '', priority: '', confidence: '', company: '', contact_name: '',\n    reference: '', amount: '', currency: '', due_date: '',\n    summary: '',\n    next_action: 'Read the email by hand; the AI step will be retried on the next run',\n    note: `AI step failed after 3 tries: ${reason}`,\n    alert: true,\n  },\n};"
+      },
+      "id": "20c74ae4-e9a7-5507-9cdf-b307a2450d73",
+      "name": "Log failed AI call",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        420
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "1ccd8e36-8e9d-5f74-9856-5eddc2ca71da",
+      "name": "Sheet row",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1340,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.sheets_base_url }}/v4/spreadsheets/{{ $('Config').first().json.sheet_id }}/values/{{ encodeURIComponent($('Config').first().json.sheet_range) }}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: [[ $json.received_at, $json.email_id, $json.status, $json.category, $json.priority, $json.confidence, $json.from, $json.company, $json.reference, $json.amount, $json.currency, $json.due_date, $json.summary, $json.next_action, $json.note ]] }) }}",
+        "options": {}
+      },
+      "id": "95dac1b6-e35a-5c1c-94a4-631881cf20b9",
+      "name": "Append to Google Sheet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1560,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f6184508-179a-50a5-99ac-f75d032d1fc7",
+              "leftValue": "={{ $json.alert }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "c99f98db-0cfa-5ec3-9874-7e70fe139e17",
+      "name": "Needs an alert?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1560,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// One short Slack message per alert, written for someone reading on a phone.\nconst r = $json;\nconst head = {\n  ERROR: ':rotating_light: AI step failed, email logged for manual handling',\n  REVIEW: ':eyes: Needs a human look',\n  OK: ':red_circle: High priority',\n}[r.status];\nconst lines = [\n  `*${head}*: ${r.subject}`,\n  `From: ${r.from}`,\n  r.summary ? `Summary: ${r.summary}` : `Why: ${r.note}`,\n  r.due_date ? `Due: ${r.due_date}` : null,\n  `Next: ${r.next_action}`,\n].filter(Boolean);\nreturn { json: { text: lines.join('\\n') } };"
+      },
+      "id": "baa1029c-665a-552a-9af2-fb4b0959e81c",
+      "name": "Write alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1780,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.slack_webhook_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {}
+      },
+      "id": "dcd77423-1767-5365-a47e-cb5b1da52839",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        400
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "id": "262b0a2f-6a6c-5676-bcce-52e1fc642804",
+      "name": "No alert needed",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1780,
+        580
+      ]
+    }
+  ],
+  "connections": {
+    "New email (webhook)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Clean email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean email": {
+      "main": [
+        [
+          {
+            "node": "Build AI request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build AI request": {
+      "main": [
+        [
+          {
+            "node": "Claude: classify & extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: classify & extract": {
+      "main": [
+        [
+          {
+            "node": "Check AI answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log failed AI call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check AI answer": {
+      "main": [
+        [
+          {
+            "node": "Sheet row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log failed AI call": {
+      "main": [
+        [
+          {
+            "node": "Sheet row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheet row": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Needs an alert?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs an alert?": {
+      "main": [
+        [
+          {
+            "node": "Write alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No alert needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write alert": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
